@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TecnoYossi - InnovaciónEnTusManos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #111;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                  url("https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: #d4af37;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    header h1 {font-size: 4rem; margin-bottom: 15px;}
+    header p {font-size: 1.2rem; color: #fff;}
+
+    /* NAV */
+    nav {
+      background: #000;
+      text-align: center;
+      padding: 12px 0;
+      position: sticky;
+      top: 0; z-index: 1000;
+      border-bottom: 1px solid #d4af37;
+    }
+    nav a {
+      color: #d4af37; text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: color 0.3s;
+      display: inline-block;
+    }
+    nav a:hover {color: #fff;}
+
+    /* HAMBURGER MENU */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #d4af37;
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* CONTENEDORES */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #333;
+    }
+    h2 {
+      color: #d4af37;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* PRODUCTS */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .product {
+      background: #000;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(212,175,55,0.5);
+    }
+    .product img {
+      width: 150px; height: 200px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      transition: transform 0.3s;
+    }
+    .product:hover img {transform: scale(1.05);}
+    .product h3 {margin-bottom: 8px; color: #d4af37;}
+    .product p {color: #ccc; font-size: 0.9em;}
+    .price {color: #fff; font-weight: bold; margin: 12px 0;}
+
+    /* FORMULARIO CONTACTO */
+    .contact-form {max-width: 600px; margin: 0 auto; text-align: left;}
+    .contact-form label {display: block; margin-top: 12px; font-weight: 500; color: #d4af37;}
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 12px;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      margin-top: 5px;
+      font-family: inherit;
+      background: #111; color: #fff;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border: 1px solid #fff;
+      box-shadow: 0 0 8px rgba(212,175,55,0.7);
+    }
+    .contact-form button {
+      background: #d4af37;
+      color: #000;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-size: 1em;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .contact-form button:hover {
+      background: #fff; color: #000;
+      transform: scale(1.05);
+    }
+
+    .direct-contact {
+      margin-top: 20px; text-align: center;
+      font-size: 1.1rem;
+    }
+    .direct-contact a {
+      color: #d4af37; text-decoration: none; font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #000;
+      color: #d4af37;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      border-top: 1px solid #d4af37;
+    }
+    footer p {margin-bottom: 10px;}
+    .social a {
+      color: #fff; margin: 0 10px; font-size: 1.3rem; text-decoration: none;
+      transition: color 0.3s;
+    }
+    .social a:hover {color: #d4af37;}
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #000;
+        padding: 20px;
+      }
+      nav .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Scroll suave
+      document.querySelectorAll("nav a").forEach(link => {
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          document.querySelector(link.getAttribute("href")).scrollIntoView({behavior:"smooth"});
+          if (window.innerWidth <= 768) {
+            document.querySelector(".nav-links").classList.remove("active");
+          }
+        });
+      });
+      // Menú hamburguesa
+      document.querySelector(".menu-toggle").addEventListener("click", () => {
+        document.querySelector(".nav-links").classList.toggle("active");
+      });
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <h1>TecnoYossi</h1>
+    <h2>Tecnologia al alcance de tus manos</h2>
+    <h3>Elegancia Innovación y confiabilidad en Cada Dispositivo</h3>
+    <p>Catacamas Olancho</p>
+    <p>CALIDAD - HONRADEZ - CONFIANZA</p>
+  </header>
+
+  <nav>
+    <div class="menu-toggle">☰ Menú</div>
+    <div class="nav-links">
+      <a href="#about">Acerca De Mí</a>
+      <a href="#products">Teléfonos</a>
+      <a href="#contact">Contacto</a>
+    </div>
+  </nav>
+
+  <div class="container" id="about">
+    <h2>Acerca De Mí</h2>
+    <p>Soy Yossi, especialista en tecnología de Catacamas, Olancho, con más de 10 años de trayectoria ofreciendo soluciones electrónicas de alto nivel. Me dedico a la venta de smartphones de lujo y accesorios exclusivos, asegurando que cada dispositivo cumpla con los más altos estándares de calidad y desempeño.
+
+Además, brindo servicios profesionales de mantenimiento y reparación para equipos electrónicos, incluyendo teléfonos, portátiles y computadoras de escritorio, con especialización en soldadura de precisión, cambios de pantalla, liberaciones y optimización de dispositivos. Cada trabajo se realiza con dedicación, excelencia y atención al detalle, garantizando resultados premium.
+
+Mi compromiso es ofrecer a cada cliente una experiencia tecnológica única, confiable y personalizada, combinando innovación, exclusividad y rendimiento de alto nivel.</p>
+  </div>
+
+  <div class="container" id="products">
+    <h2>Productos Disponibles</h2>
+    <div class="products">
+      <div class="product">
+        <img src=" 14 PRO.jpg" alt="iPhone 14 Pro">
+        <h3>iPhone 14 Pro</h3>
+        <p>Pantalla 6.1" Super Retina XDR, Chip A16 Bionic</p>
+        <div class="price">L. 14,500.00</div>
+      </div>
+      <div class="product">
+        <img src="S23 SAM.jpg" alt="Samsung Galaxy S23">
+        <h3>Samsung Galaxy S23</h3>
+        <p>Pantalla 6.1" Dynamic AMOLED, Snapdragon 8 Gen 2</p>
+        <div class="price">L.8,000.00</div>
+      </div>
+      <div class="product">
+        <img src="NOTE 12 REDMI.jpg" alt="Xiaomi Redmi Note 12">
+        <h3>Xiaomi Redmi Note 12</h3>
+        <p>Pantalla 6.67" AMOLED, Snapdragon 685</p>
+        <div class="price">L.6,495.00</div>
+      </div>
+      <div class="product">
+        <img src="MOTO G POWER.webp" alt="Motorola Moto G Power">
+        <h3>Motorola Moto G Power</h3>
+        <p>Batería 5000mAh, Snapdragon 662</p>
+        <div class="price">L.3,900.00</div>
+      </div>
+      <div class="product">
+        <img src="PIXEL 7.jpg" alt="Google Pixel 7">
+        <h3>Google Pixel 7</h3>
+        <p>Pantalla 6.3" AMOLED, Procesador Tensor G2</p>
+        <div class="price">L.8,350.00</div>
+      </div>
+      <div class="product">
+        <img src="ONEPLUS 11.png" alt="OnePlus 11">
+        <h3>OnePlus 11</h3>
+        <p>Pantalla 6.7" AMOLED 120Hz, Snapdragon 8 Gen 2</p>
+        <div class="price">L.7,250.00</div>
+      </div>
+      <div class="product">
+        <img src="HUAWEI P50 PRO.webp" alt="Huawei P50 Pro">
+        <h3>Huawei P50 Pro</h3>
+        <p>Pantalla 6.6" OLED, Snapdragon 888</p>
+        <div class="price">L.7,350.00</div>
+      </div>
+      <div class="product">
+        <img src="XPERIA V1.jpg" alt="Sony Xperia 1 IV">
+        <h3>Sony Xperia 1 IV</h3>
+        <p>Pantalla 6.5" 4K HDR OLED, Snapdragon 8 Gen 1</p>
+        <div class="price">L.7,800.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="contact">
+    <h2>Contacto</h2>
+    <form class="contact-form" autocomplete="off">
+      <label for="name">Nombre</label>
+      <input type="text" id="name" required>
+      
+      <label for="email">Correo Electrónico</label>
+      <input type="email" id="email" required>
+      
+      <label for="message">Mensaje</label>
+      <textarea id="message" rows="4" required></textarea>
+      
+      <button type="submit">Enviar Mensaje</button>
+    </form>
+    <div class="direct-contact">
+      <p>📞 Teléfono: <a href="tel:+50489417741">+504 8941-7741</a></p>
+      <p>📧 Correo: <a href="mailto:yossimarnacimen10@gmail.com">yossimarnacimen10@gmail.com</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 TecnoYossi. Todos los derechos reservados.</p>
+    <div class="social">
+      <a href="#">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">📸</a>
+    </div>
+  </footer>
+</body>
+</html>
